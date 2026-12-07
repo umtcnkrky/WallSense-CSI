@@ -1,8 +1,16 @@
-# WallSense-CSI
+\# WallSense-CSI
 
 
 
-### Wi-Fi CSI Sensing - Simulation & Offline Analysis
+<p align="center">
+
+&#x20; <img src="assets/wallsense-logo.png" alt="WallSense-CSI Logo" width="700">
+
+</p>
+
+
+
+\### Wi-Fi CSI Sensing — Simulation \& Offline Analysis
 
 
 
@@ -12,7 +20,7 @@ An experimental open-source project exploring Wi-Fi Channel State Information (C
 
 <p align="center">
 
-   <img src="assets/dashboard-preview.png" alt="WallSense-CSI Main Dashboard" width="850">
+&#x20; <img src="assets/dashboard-preview.png" alt="WallSense-CSI Main Dashboard" width="850">
 
 </p>
 
@@ -20,7 +28,7 @@ An experimental open-source project exploring Wi-Fi Channel State Information (C
 
 <p align="center">
 
-   <strong>Main Dashboard</strong>
+&#x20; <strong>Main Dashboard</strong>
 
 </p>
 
@@ -30,7 +38,7 @@ An experimental open-source project exploring Wi-Fi Channel State Information (C
 
 
 
-## Overview
+\## Overview
 
 
 
@@ -46,7 +54,7 @@ The project provides a simulation environment for exploring signal variations, n
 
 
 
-## Features
+\## Features
 
 
 
@@ -72,13 +80,13 @@ The project provides a simulation environment for exploring signal variations, n
 
 
 
-## Simulation Preview
+\## Simulation Preview
 
 
 
 <p align="center">
 
-   <img src="assets/simulation-preview.png" alt="WallSense-CSI Signal Simulation" width="850">
+&#x20; <img src="assets/simulation-preview.png" alt="WallSense-CSI Signal Simulation" width="850">
 
 </p>
 
@@ -86,7 +94,7 @@ The project provides a simulation environment for exploring signal variations, n
 
 <p align="center">
 
-   <strong>Signal Simulation Interface</strong>
+&#x20; <strong>Signal Simulation Interface</strong>
 
 </p>
 
@@ -96,11 +104,11 @@ The project provides a simulation environment for exploring signal variations, n
 
 
 
-## Getting Started
+\## Getting Started
 
 
 
-### Requirements
+\### Requirements
 
 
 
@@ -112,7 +120,7 @@ The project provides a simulation environment for exploring signal variations, n
 
 
 
-### 1. Clone the repository
+\### 1. Clone the repository
 
 
 
@@ -126,7 +134,7 @@ cd WallSense-CSI
 
 
 
-### 2. Create a virtual environment
+\### 2. Create a virtual environment
 
 
 
@@ -138,7 +146,7 @@ python -m venv .venv
 
 
 
-### 3. Activate the environment
+\### 3. Activate the environment
 
 
 
@@ -148,7 +156,7 @@ python -m venv .venv
 
 ```powershell
 
-.\\.venv\\Scripts\\Activate.ps1
+.\\\\\\\\.venv\\\\\\\\Scripts\\\\\\\\Activate.ps1
 
 ```
 
@@ -166,7 +174,7 @@ source .venv/bin/activate
 
 
 
-### 4. Install dependencies
+\### 4. Install dependencies
 
 
 
@@ -178,7 +186,7 @@ python -m pip install -r requirements.txt
 
 
 
-### 5. Launch the application
+\### 5. Launch the application
 
 
 
@@ -198,7 +206,7 @@ The dashboard will open in your web browser.
 
 
 
-## How It Works
+\## How It Works
 
 
 
@@ -228,7 +236,7 @@ All generated signals are synthetic and intended for software experimentation.
 
 
 
-## CSV Analysis
+\## CSV Analysis
 
 
 
@@ -242,7 +250,7 @@ Example format:
 
 ```csv
 
-timestamp,subcarrier\_0,subcarrier\_1,subcarrier\_2
+timestamp,subcarrier\\\\\\\_0,subcarrier\\\\\\\_1,subcarrier\\\\\\\_2
 
 0.00,1.02,0.98,1.01
 
@@ -266,7 +274,7 @@ This is a simplified input format, not a universal raw CSI format.
 
 
 
-## Project Structure
+\## Project Structure
 
 
 
@@ -274,61 +282,61 @@ This is a simplified input format, not a universal raw CSI format.
 
 WallSense-CSI/
 
-â”‚
+│
 
-â”œâ”€â”€ app/
+├── app/
 
-â”‚   â””â”€â”€ dashboard.py
+│   └── dashboard.py
 
-â”‚
+│
 
-â”œâ”€â”€ core/
+├── core/
 
-â”‚   â”œâ”€â”€ simulator.py
+│   ├── simulator.py
 
-â”‚   â””â”€â”€ processing.py
+│   └── processing.py
 
-â”‚
+│
 
-â”œâ”€â”€ data/
+├── data/
 
-â”‚   â””â”€â”€ sample/
+│   └── sample/
 
-â”‚       â””â”€â”€ synthetic\_motion\_demo.csv
+│       └── synthetic\\\\\\\_motion\\\\\\\_demo.csv
 
-â”‚
+│
 
-â”œâ”€â”€ docs/
+├── docs/
 
-â”‚   â”œâ”€â”€ ARCHITECTURE.md
+│   ├── ARCHITECTURE.md
 
-â”‚   â”œâ”€â”€ ALGORITHM.md
+│   ├── ALGORITHM.md
 
-â”‚   â”œâ”€â”€ HARDWARE.md
+│   ├── HARDWARE.md
 
-â”‚   â””â”€â”€ LIMITATIONS.md
+│   └── LIMITATIONS.md
 
-â”‚
+│
 
-â”œâ”€â”€ assets/
+├── assets/
 
-â”‚   â”œâ”€â”€ dashboard-preview.png
+│   ├── dashboard-preview.png
 
-â”‚   â””â”€â”€ simulation-preview.png
+│   └── simulation-preview.png
 
-â”‚
+│
 
-â”œâ”€â”€ tests/
+├── tests/
 
-â”‚   â””â”€â”€ test\_processing.py
+│   └── test\\\\\\\_processing.py
 
-â”‚
+│
 
-â”œâ”€â”€ requirements.txt
+├── requirements.txt
 
-â”œâ”€â”€ README.md
+├── README.md
 
-â””â”€â”€ LICENSE
+└── LICENSE
 
 ```
 
@@ -338,7 +346,7 @@ WallSense-CSI/
 
 
 
-## Hardware Compatibility
+\## Hardware Compatibility
 
 
 
@@ -354,7 +362,7 @@ Future development may explore integration with CSI-capable Wi-Fi chipsets and d
 
 
 
-## Limitations
+\## Limitations
 
 
 
@@ -380,29 +388,29 @@ The project is a software simulation and research concept, not a finished sensin
 
 
 
-## Roadmap
+\## Roadmap
 
 
 
-\- [x] Initial software prototype
+\- \[x] Initial software prototype
 
-\- [x] Synthetic CSI-like signal simulator
+\- \[x] Synthetic CSI-like signal simulator
 
-\- [x] Signal processing pipeline
+\- \[x] Signal processing pipeline
 
-\- [x] Interactive dashboard
+\- \[x] Interactive dashboard
 
-\- [x] Offline CSV analysis
+\- \[x] Offline CSV analysis
 
-\- [x] Project documentation
+\- \[x] Project documentation
 
-\- [ ] Improved signal-processing methods
+\- \[ ] Improved signal-processing methods
 
-\- [ ] More simulation scenarios
+\- \[ ] More simulation scenarios
 
-\- [ ] Expanded automated testing
+\- \[ ] Expanded automated testing
 
-\- [ ] Future CSI hardware integration research
+\- \[ ] Future CSI hardware integration research
 
 
 
@@ -410,7 +418,7 @@ The project is a software simulation and research concept, not a finished sensin
 
 
 
-## Contributing
+\## Contributing
 
 
 
@@ -422,15 +430,15 @@ If you have ideas for improving the simulation, signal-processing pipeline, or d
 
 
 
-## License
+\## License
 
 
 
-This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0. See the \[LICENSE](LICENSE) file for details.
 
 
 
-## Author
+\## Author
 
 
 
@@ -438,7 +446,7 @@ This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE
 
 
 
-GitHub: [@umtcnkrky](https://github.com/umtcnkrky)
+GitHub: \[@umtcnkrky](https://github.com/umtcnkrky)
 
 
 
@@ -448,9 +456,9 @@ GitHub: [@umtcnkrky](https://github.com/umtcnkrky)
 
 <p align="center">
 
-   <strong>WallSense-CSI</strong><br>
+&#x20; <strong>WallSense-CSI</strong><br>
 
-   Exploring Wi-Fi CSI through simulation and signal processing.
+&#x20; Exploring Wi-Fi CSI through simulation and signal processing.
 
 </p>
 

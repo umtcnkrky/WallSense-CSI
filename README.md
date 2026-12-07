@@ -1,92 +1,456 @@
 # WallSense-CSI
 
-**Wi-Fi CSI Sensing — Simulation & Offline Analysis Concept**
 
-WallSense-CSI is an open-source software concept for exploring how Channel State Information (CSI) from Wi-Fi links can be processed for coarse motion and presence sensing.
 
-> **Important:** This repository currently contains a software simulation and offline-analysis prototype only. It does not detect real people, does not see through walls, and has not been validated with physical hardware. Simulation output is synthetic and must never be presented as real-world detection performance.
+### Wi-Fi CSI Sensing - Simulation & Offline Analysis
 
-## What it includes
 
-- Synthetic CSI-like signal generation with configurable motion, noise, multipath and wall attenuation parameters.
-- A signal-processing pipeline (amplitude extraction, smoothing, feature calculation).
-- A transparent threshold-based motion indicator.
-- A Streamlit dashboard with live simulation, plots and CSV export.
-- Offline CSV analysis for compatible CSI-like datasets.
-- Unit tests and technical documentation.
-- A future hardware-adapter interface placeholder; no hardware support is claimed yet.
 
-## Quick start (Windows)
+An experimental open-source project exploring Wi-Fi Channel State Information (CSI), signal processing, and motion analysis through software simulation.
 
-1. Install Python 3.10 or newer.
-2. Extract this repository.
-3. Open PowerShell in the project folder.
-4. Create and activate a virtual environment:
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+
+<p align="center">
+
+   <img src="assets/dashboard-preview.png" alt="WallSense-CSI Main Dashboard" width="850">
+
+</p>
+
+
+
+<p align="center">
+
+   <strong>Main Dashboard</strong>
+
+</p>
+
+
+
+\---
+
+
+
+## Overview
+
+
+
+WallSense-CSI is a software-based research concept designed to demonstrate how CSI-like signal data can be generated, processed, and analyzed.
+
+
+
+The project provides a simulation environment for exploring signal variations, noise, multipath effects, and basic motion indicators without requiring physical hardware.
+
+
+
+\*\*Important:\*\* This project currently uses synthetic data only. It does not perform real human detection, does not demonstrate through-wall sensing, and has not been validated with physical Wi-Fi hardware.
+
+
+
+## Features
+
+
+
+\- Synthetic CSI-like signal generation
+
+\- Configurable motion simulation
+
+\- Noise and multipath simulation
+
+\- Illustrative signal attenuation parameters
+
+\- Signal smoothing and feature extraction
+
+\- Experimental threshold-based motion scoring
+
+\- CSV upload and offline analysis
+
+\- Interactive Streamlit dashboard
+
+\- Signal visualization and CSV export
+
+\- Basic automated tests
+
+
+
+## Simulation Preview
+
+
+
+<p align="center">
+
+   <img src="assets/simulation-preview.png" alt="WallSense-CSI Signal Simulation" width="850">
+
+</p>
+
+
+
+<p align="center">
+
+   <strong>Signal Simulation Interface</strong>
+
+</p>
+
+
+
+\---
+
+
+
+## Getting Started
+
+
+
+### Requirements
+
+
+
+\- Python 3.10 or newer
+
+\- pip
+
+\- Windows, Linux, or macOS
+
+
+
+### 1. Clone the repository
+
+
+
+```bash
+
+git clone https://github.com/umtcnkrky/WallSense-CSI.git
+
+cd WallSense-CSI
+
 ```
 
-5. Install dependencies:
+
+
+### 2. Create a virtual environment
+
+
+
+```bash
+
+python -m venv .venv
+
+```
+
+
+
+### 3. Activate the environment
+
+
+
+\*\*Windows PowerShell:\*\*
+
+
 
 ```powershell
+
+.\\.venv\\Scripts\\Activate.ps1
+
+```
+
+
+
+\*\*Linux / macOS:\*\*
+
+
+
+```bash
+
+source .venv/bin/activate
+
+```
+
+
+
+### 4. Install dependencies
+
+
+
+```bash
+
 python -m pip install -r requirements.txt
+
 ```
 
-6. Launch the dashboard:
 
-```powershell
-streamlit run app/dashboard.py
+
+### 5. Launch the application
+
+
+
+```bash
+
+python -m streamlit run app/dashboard.py
+
 ```
 
-Your browser should open the local dashboard.
 
-## Dashboard modes
 
-### Simulation
-Creates synthetic CSI-like subcarrier amplitude samples. Use the controls to change motion state, noise, multipath and attenuation. The dashboard reports an algorithmic motion score, not a verified human-presence probability.
+The dashboard will open in your web browser.
 
-### CSV analysis
-Upload a CSV with one row per sample. The minimum supported format is:
+
+
+\---
+
+
+
+## How It Works
+
+
+
+The current prototype follows a simplified processing workflow:
+
+
+
+1\. \*\*Signal Generation:\*\* Creates synthetic CSI-like amplitude samples.
+
+2\. \*\*Simulation:\*\* Applies configurable motion, noise, multipath, and attenuation effects.
+
+3\. \*\*Signal Processing:\*\* Smooths and analyzes signal variations.
+
+4\. \*\*Feature Extraction:\*\* Calculates variation-based indicators.
+
+5\. \*\*Motion Scoring:\*\* Applies an experimental threshold-based algorithm.
+
+6\. \*\*Visualization:\*\* Displays the results through an interactive dashboard.
+
+
+
+All generated signals are synthetic and intended for software experimentation.
+
+
+
+\---
+
+
+
+## CSV Analysis
+
+
+
+The application supports offline analysis of compatible CSV files.
+
+
+
+Example format:
+
+
 
 ```csv
-timestamp,subcarrier_0,subcarrier_1,subcarrier_2
+
+timestamp,subcarrier\_0,subcarrier\_1,subcarrier\_2
+
 0.00,1.02,0.98,1.01
+
 0.05,1.03,1.00,1.02
+
+0.10,1.08,0.97,1.05
+
 ```
 
-`timestamp` is optional. Every other numeric column is treated as a subcarrier amplitude series. This is a simplified interchange format, not a universal raw CSI format. Vendor-specific raw CSI must first be decoded into numeric subcarrier values.
 
-## Project status
 
-| Capability | Status |
-|---|---|
-| Synthetic signal simulation | Implemented |
-| Offline CSV analysis | Implemented |
-| Threshold-based motion score | Experimental |
-| Real ESP32 CSI ingestion | Not implemented |
-| Through-wall performance | Not tested |
-| Human identity / imaging | Not a goal |
+The timestamp column is optional. Other numeric columns are interpreted as subcarrier amplitude values.
 
-## Technical notes
 
-Real CSI is complex-valued channel data, often represented as in-phase (I) and quadrature (Q) components per subcarrier and antenna pair. This prototype uses simplified amplitude-like arrays to make the signal-processing workflow understandable. It is not a substitute for a chipset-specific CSI parser.
 
-The current detector uses changes in normalized subcarrier amplitude and a configurable threshold. It is intentionally simple and explainable. Reliable presence sensing would require real datasets, calibration, validation across rooms and materials, and careful evaluation of false positives/negatives.
+This is a simplified input format, not a universal raw CSI format.
 
-## Safety and privacy
 
-Use any future hardware implementation only in spaces you own or where occupants have given informed consent. This project is designed for coarse motion/presence research, not identification, surveillance, or reconstruction of people.
 
-## Development
+\---
 
-Run tests:
 
-```powershell
-python -m unittest discover -s tests -v
+
+## Project Structure
+
+
+
+```text
+
+WallSense-CSI/
+
+â”‚
+
+â”œâ”€â”€ app/
+
+â”‚   â””â”€â”€ dashboard.py
+
+â”‚
+
+â”œâ”€â”€ core/
+
+â”‚   â”œâ”€â”€ simulator.py
+
+â”‚   â””â”€â”€ processing.py
+
+â”‚
+
+â”œâ”€â”€ data/
+
+â”‚   â””â”€â”€ sample/
+
+â”‚       â””â”€â”€ synthetic\_motion\_demo.csv
+
+â”‚
+
+â”œâ”€â”€ docs/
+
+â”‚   â”œâ”€â”€ ARCHITECTURE.md
+
+â”‚   â”œâ”€â”€ ALGORITHM.md
+
+â”‚   â”œâ”€â”€ HARDWARE.md
+
+â”‚   â””â”€â”€ LIMITATIONS.md
+
+â”‚
+
+â”œâ”€â”€ assets/
+
+â”‚   â”œâ”€â”€ dashboard-preview.png
+
+â”‚   â””â”€â”€ simulation-preview.png
+
+â”‚
+
+â”œâ”€â”€ tests/
+
+â”‚   â””â”€â”€ test\_processing.py
+
+â”‚
+
+â”œâ”€â”€ requirements.txt
+
+â”œâ”€â”€ README.md
+
+â””â”€â”€ LICENSE
+
 ```
+
+
+
+\---
+
+
+
+## Hardware Compatibility
+
+
+
+No additional hardware is required to run the current software prototype.
+
+
+
+Future development may explore integration with CSI-capable Wi-Fi chipsets and devices. However, no hardware integration or compatibility is currently claimed or validated.
+
+
+
+\---
+
+
+
+## Limitations
+
+
+
+\- No real-time CSI acquisition.
+
+\- No physical Wi-Fi hardware integration.
+
+\- No validated human-presence detection.
+
+\- No verified through-wall sensing capability.
+
+\- Synthetic signals do not represent measured real-world performance.
+
+\- Motion scoring is experimental and threshold-based.
+
+
+
+The project is a software simulation and research concept, not a finished sensing or surveillance system.
+
+
+
+\---
+
+
+
+## Roadmap
+
+
+
+\- [x] Initial software prototype
+
+\- [x] Synthetic CSI-like signal simulator
+
+\- [x] Signal processing pipeline
+
+\- [x] Interactive dashboard
+
+\- [x] Offline CSV analysis
+
+\- [x] Project documentation
+
+\- [ ] Improved signal-processing methods
+
+\- [ ] More simulation scenarios
+
+\- [ ] Expanded automated testing
+
+\- [ ] Future CSI hardware integration research
+
+
+
+\---
+
+
+
+## Contributing
+
+
+
+Contributions, suggestions, and research discussions are welcome.
+
+
+
+If you have ideas for improving the simulation, signal-processing pipeline, or documentation, feel free to open an issue or submit a pull request.
+
+
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+
+
+This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
+
+
+
+## Author
+
+
+
+\*\*Umutcan Karakaya\*\*
+
+
+
+GitHub: [@umtcnkrky](https://github.com/umtcnkrky)
+
+
+
+\---
+
+
+
+<p align="center">
+
+   <strong>WallSense-CSI</strong><br>
+
+   Exploring Wi-Fi CSI through simulation and signal processing.
+
+</p>
+

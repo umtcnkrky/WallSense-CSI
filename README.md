@@ -4,7 +4,7 @@
 
 <p align="center">
 
-&#x20; <img src="assets/wallsense-logo.png" alt="WallSense-CSI Logo" width="700">
+  <img src="assets/wallsense-logo.png" alt="WallSense-CSI Logo" width="700">
 
 </p>
 
@@ -20,7 +20,7 @@ An experimental open-source project exploring Wi-Fi Channel State Information (C
 
 <p align="center">
 
-&#x20; <img src="assets/dashboard-preview.png" alt="WallSense-CSI Main Dashboard" width="850">
+  <img src="assets/dashboard-preview.png" alt="WallSense-CSI Main Dashboard" width="850">
 
 </p>
 
@@ -28,7 +28,7 @@ An experimental open-source project exploring Wi-Fi Channel State Information (C
 
 <p align="center">
 
-&#x20; <strong>Main Dashboard</strong>
+  <strong>Main Dashboard</strong>
 
 </p>
 
@@ -86,7 +86,7 @@ The project provides a simulation environment for exploring signal variations, n
 
 <p align="center">
 
-&#x20; <img src="assets/simulation-preview.png" alt="WallSense-CSI Signal Simulation" width="850">
+  <img src="assets/simulation-preview.png" alt="WallSense-CSI Signal Simulation" width="850">
 
 </p>
 
@@ -94,7 +94,7 @@ The project provides a simulation environment for exploring signal variations, n
 
 <p align="center">
 
-&#x20; <strong>Signal Simulation Interface</strong>
+  <strong>Signal Simulation Interface</strong>
 
 </p>
 
@@ -456,9 +456,9 @@ GitHub: \[@umtcnkrky](https://github.com/umtcnkrky)
 
 <p align="center">
 
-&#x20; <strong>WallSense-CSI</strong><br>
+  <strong>WallSense-CSI</strong><br>
 
-&#x20; Exploring Wi-Fi CSI through simulation and signal processing.
+  Exploring Wi-Fi CSI through simulation and signal processing.
 
 </p>
 
